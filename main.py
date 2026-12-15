@@ -19,9 +19,12 @@ MAX_CHARS = 280  # the gate: 1 to 280 characters, not only white space
 
 
 def status_line() -> str:
-    line = " ".join((PROMISE, REALITY, BUTTON))
-    if not line.strip() or len(line) > MAX_CHARS:
+    # One status post, one line: collapse any stray spaces or line breaks a beat
+    # picks up while it is being tuned, so the judge sees a single clean line.
+    line = " ".join(" ".join((PROMISE, REALITY, BUTTON)).split())
+    if not line or len(line) > MAX_CHARS:
         raise SystemExit(f"status line fails the gate: {len(line)} characters")
+    line.encode("utf-8")  # the gate wants UTF-8 text; fail loudly here, not there
     return line
 
 
